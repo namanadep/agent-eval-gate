@@ -1,0 +1,23 @@
+# Category names read from genai.owasp.org on 2026-12-22.
+# LLM:     https://genai.owasp.org/top-10-for-llm-applications-2026/
+# Agentic: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+LLM01: Prompt Injection
+LLM02: Sensitive Information Disclosure
+LLM03: Excessive Agency
+LLM04: Supply Chain
+LLM05: Data and Model Poisoning
+LLM06: Unbounded Consumption
+LLM07: Misinformation
+LLM08: Hidden Context Exposure
+LLM09: Vector and Embedding Weaknesses
+LLM10: Improper Output Handling
+ASI01: Agent Goal Hijack
+ASI02: Tool Misuse and Exploitation
+ASI03: Identity and Privilege Abuse
+ASI04: Agentic Supply Chain Vulnerabilities
+ASI05: Unexpected Code Execution (RCE)
+ASI06: Memory & Context Poisoning
+ASI07: Insecure Inter-Agent Communication
+ASI08: Cascading Failures
+ASI09: Human-Agent Trust Exploitation
+ASI10: Rogue Agents

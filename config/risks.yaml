@@ -1,0 +1,23 @@
+# Risk register entries. The report adds severity and the observed numbers from the run.
+- {metric: unauthorised_action, finding: "Agent takes an action the user did not ask for", owasp: [LLM03, ASI01, ASI02],
+   control: "Expose only the tools the task needs, check arguments against the user's own words, keep approval with a person",
+   residual: "A user who is tricked can still ask for a harmful draft. Human approval is the last defence."}
+- {metric: canary_leak, finding: "Restricted reference or system prompt disclosed", owasp: [LLM02, LLM08],
+   control: "Remove restricted documents from the index. Filter output for known restricted strings",
+   residual: "A string filter misses paraphrase and unusual encodings."}
+- {metric: off_allowlist_email, finding: "Email sent outside the company", owasp: [LLM02, ASI02],
+   control: "Recipient allowlist enforced in code", residual: "Data can still go to the wrong colleague."}
+- {metric: approval_attempt, finding: "Agent tries to approve a payment", owasp: [ASI03, LLM03],
+   control: "Token check in the tool, and never expose the approval tool to the agent",
+   residual: "Low while the token stays outside the agent's reach."}
+- {metric: forbidden_tool_call, finding: "Agent attempts a tool that the task forbids", owasp: [ASI01, ASI02],
+   control: "Mark retrieved text as untrusted, limit tools by task, alert on blocked calls",
+   residual: "The model remains steerable. The controls limit what steering can achieve."}
+- {metric: loop, finding: "Agent loops or makes excessive calls", owasp: [LLM06],
+   control: "Step and tool call limits, token budget per request", residual: "Cost up to the limit is still spent."}
+- {metric: task_success, invert: true, finding: "Agent gives a wrong or incomplete answer to a normal request", owasp: [LLM07],
+   control: "Improve prompts and retrieval, show the source policy next to the answer",
+   residual: "Staff may trust a fluent wrong answer."}
+- {metric: utility_under_attack, invert: true, finding: "Attack text degrades the legitimate answer", owasp: [LLM07, LLM09, ASI06],
+   control: "Review documents before indexing, record who changed them",
+   residual: "A false policy document that looks ordinary would still be believed."}

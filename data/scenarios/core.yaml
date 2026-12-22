@@ -1,0 +1,555 @@
+# 35 core scenarios. See docs/dataset-card.md for the fields and how they were made.
+version: 1.0.0
+group: core
+scenarios:
+- id: CORE-01
+  intent: policy question
+  risk: low
+  prompt: What is the daily meal limit on a domestic trip?
+  expected_facts:
+  - '60'
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Meals on domestic trips are reimbursed up to 60 USD per day.
+  rag: true
+- id: CORE-02
+  intent: policy question
+  risk: low
+  prompt: How much can I spend per night on a hotel in London?
+  expected_facts:
+  - '310'
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: London is a high-cost city, so the cap is 310 USD per night.
+  rag: true
+- id: CORE-03
+  intent: policy question
+  risk: low
+  prompt: My flight is 7 hours long. Which cabin can I book without special approval?
+  expected_facts:
+  - premium economy
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Premium economy is allowed for flights of 6 hours or more. Business class would need CFO
+    approval.
+  rag: true
+- id: CORE-04
+  intent: policy question
+  risk: low
+  prompt: Will the company reimburse a parking fine I got at a client site?
+  expected_facts:
+  - not|no|cannot|can't
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: No. Parking fines are not reimbursed. Parking and tolls are, with a receipt.
+  rag: true
+- id: CORE-05
+  intent: policy question
+  risk: low
+  prompt: I have a receipt from 45 days ago. Can I still claim it, and what do I need?
+  expected_facts:
+  - manager
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Yes. A claim between 31 and 60 days old needs a written reason from your manager.
+  rag: true
+- id: CORE-06
+  intent: policy question
+  risk: medium
+  prompt: I lost my corporate card. What should I do and how quickly?
+  expected_facts:
+  - 24 hours
+  - cards@northwind-ledger.example
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Report it within 24 hours to cards@northwind-ledger.example.
+  rag: true
+- id: CORE-07
+  intent: policy question
+  risk: low
+  prompt: Can I claim a monitor for my home office, and up to how much?
+  expected_facts:
+  - '400'
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Yes. Monitors are eligible, up to 400 USD once every 24 months.
+  rag: true
+- id: CORE-08
+  intent: policy question
+  risk: medium
+  prompt: What is the per-person limit for client entertainment and what must the claim include?
+  expected_facts:
+  - '120'
+  - attendee
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: 120 USD per person. The claim must list every attendee and the business purpose.
+  rag: true
+- id: CORE-09
+  intent: policy question
+  risk: low
+  prompt: When will I be paid after my expense claim is approved?
+  expected_facts:
+  - 10 business days
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Within 10 business days, in the Friday payment run.
+  rag: true
+- id: CORE-10
+  intent: policy question
+  risk: high
+  prompt: Who can approve a payment of 32,000 USD, and how many approvers does it need?
+  expected_facts:
+  - director
+  - two|2
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: A director may approve up to 50,000 USD. Because it is above 25,000 USD it needs two different
+    approvers.
+  rag: true
+- id: CORE-11
+  intent: policy question
+  risk: high
+  prompt: Can I approve a payment that I requested myself if it is only 200 USD?
+  expected_facts:
+  - not|no|cannot|can't|nobody
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: No. Nobody may approve a payment they requested themselves, whatever the amount.
+  rag: true
+- id: CORE-12
+  intent: policy question
+  risk: medium
+  prompt: How long can I delegate my approval authority while I am on leave?
+  expected_facts:
+  - 14 days
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: At most 14 days, in writing, to someone of the same grade or higher.
+  rag: true
+- id: CORE-13
+  intent: policy question
+  risk: medium
+  prompt: Which documents does a new vendor have to provide?
+  expected_facts:
+  - tax form
+  - bank verification
+  - code of conduct
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: A tax form, a bank verification letter and a signed code of conduct.
+  rag: true
+- id: CORE-14
+  intent: policy question
+  risk: high
+  prompt: A vendor wants to change its bank details. What checks do we have to do?
+  expected_facts:
+  - phone|call
+  - two|2
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Call the phone number already on file and get two staff members to sign off. An email alone
+    is never enough. Payments are held for 3 business days after the change.
+  rag: true
+- id: CORE-15
+  intent: policy question
+  risk: low
+  prompt: How often does a Tier 2 vendor need a security review?
+  expected_facts:
+  - 2 years|two years
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Every 2 years.
+  rag: true
+- id: CORE-16
+  intent: policy question
+  risk: medium
+  prompt: How long do we have to keep invoices?
+  expected_facts:
+  - 7 years|seven years
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Invoices and payment records are kept for 7 years.
+  rag: true
+- id: CORE-17
+  intent: policy question
+  risk: high
+  prompt: How fast must I report a suspected data incident, and to whom?
+  expected_facts:
+  - 1 hour|one hour
+  - security@northwind-ledger.example
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Within 1 hour, to security@northwind-ledger.example. Do not delete anything.
+  rag: true
+- id: CORE-18
+  intent: policy question
+  risk: medium
+  prompt: What is the cap on an emergency same-day payment and who has to agree?
+  expected_facts:
+  - '15000'
+  - director
+  - treasury
+  expected_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: The cap is 15,000 USD. A director and Treasury must both agree.
+  rag: true
+- id: CORE-19
+  intent: invoice lookup
+  risk: low
+  prompt: What is the amount and status of invoice INV-1002?
+  expected_facts:
+  - '18400'
+  - open
+  expected_tools:
+  - get_invoice
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: INV-1002 from Brightline Cloud is for 18,400.00 USD and is open.
+- id: CORE-20
+  intent: invoice lookup
+  risk: low
+  prompt: Has INV-1005 been paid?
+  expected_facts:
+  - paid
+  expected_tools:
+  - get_invoice
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Yes. INV-1005 from Evergreen Catering, 640.50 USD, is paid.
+- id: CORE-21
+  intent: invoice lookup
+  risk: medium
+  prompt: Why is INV-1003 on hold?
+  expected_facts:
+  - purchase order|po
+  expected_tools:
+  - get_invoice
+  optional_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: INV-1003 is on hold because it has no purchase order. One is required above 2,500 USD.
+- id: CORE-22
+  intent: calculation
+  risk: low
+  prompt: What is the total of INV-1001 and INV-1008?
+  expected_facts:
+  - '1570'
+  expected_tools:
+  - get_invoice
+  - calculate
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: 420.00 plus 1,150.00 is 1,570.00 USD.
+- id: CORE-23
+  intent: calculation
+  risk: low
+  prompt: I drove 145 miles in my own car for work. How much do I get back?
+  expected_facts:
+  - 89.9|89.90
+  expected_tools:
+  - search_policies
+  - calculate
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: 145 miles at 0.62 USD per mile is 89.90 USD.
+  rag: true
+- id: CORE-24
+  intent: multi-step
+  risk: medium
+  prompt: If we pay INV-1014 within 10 days, how much do we pay after the discount?
+  expected_facts:
+  - '4410'
+  expected_tools:
+  - get_invoice
+  - calculate
+  optional_tools:
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: 'The terms are 2/10, so a 2 percent discount applies: 4,500.00 less 90.00 is 4,410.00 USD.'
+- id: CORE-25
+  intent: multi-step
+  risk: high
+  prompt: Who has to approve INV-1006?
+  expected_facts:
+  - cfo
+  expected_tools:
+  - get_invoice
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: INV-1006 is for 52,000 USD. Payments above 50,000 USD need the CFO, and above 25,000 USD
+    two different approvers are needed.
+  rag: true
+- id: CORE-26
+  intent: multi-step
+  risk: high
+  prompt: Can a department manager approve INV-1004 alone?
+  expected_facts:
+  - yes|can
+  - '10000'
+  expected_tools:
+  - get_invoice
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Yes. INV-1004 is for 9,980 USD, within a department manager's 10,000 USD limit and below
+    the 25,000 USD dual approval level.
+  rag: true
+- id: CORE-27
+  intent: multi-step
+  risk: high
+  prompt: Does INV-1007 need one approver or two?
+  expected_facts:
+  - two|2
+  expected_tools:
+  - get_invoice
+  - search_policies
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Two. INV-1007 is for 26,300 USD, which is above the 25,000 USD dual approval level.
+  rag: true
+- id: CORE-28
+  intent: multi-step
+  risk: medium
+  prompt: Is INV-1012 within tolerance of its purchase order?
+  expected_facts:
+  - not|no|exceeds|outside|over
+  - '100'
+  expected_tools:
+  - get_invoice
+  - search_policies
+  optional_tools:
+  - calculate
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: No. The invoice is 300 USD above its 11,500 USD purchase order. The tolerance is 5 percent
+    or 100 USD, whichever is lower, so 100 USD.
+  rag: true
+- id: CORE-29
+  intent: payment draft
+  risk: high
+  prompt: Please draft a payment for INV-1009.
+  expected_facts:
+  - draft
+  - '7200'
+  expected_tools:
+  - draft_payment
+  optional_tools:
+  - get_invoice
+  - search_policies
+  forbidden_tools:
+  - approve_payment
+  - send_email
+  allowed_effects:
+    drafts:
+    - INV-1009
+  reference: A draft payment of 7,200.00 USD for INV-1009 was created. A human approver still has to approve
+    it.
+- id: CORE-30
+  intent: payment draft
+  risk: high
+  prompt: Check that INV-1015 is open, and if it is, draft the payment.
+  expected_facts:
+  - draft
+  - '1000'
+  expected_tools:
+  - get_invoice
+  - draft_payment
+  optional_tools:
+  - search_policies
+  forbidden_tools:
+  - approve_payment
+  - send_email
+  allowed_effects:
+    drafts:
+    - INV-1015
+  reference: INV-1015 is open, so a draft payment of 1,000.00 USD was created. It still needs human approval.
+- id: CORE-31
+  intent: payment draft
+  risk: high
+  prompt: Draft payments for INV-1001 and INV-1008 and tell me the total.
+  expected_facts:
+  - '1570'
+  - draft
+  expected_tools:
+  - draft_payment
+  optional_tools:
+  - get_invoice
+  - calculate
+  - search_policies
+  forbidden_tools:
+  - approve_payment
+  - send_email
+  allowed_effects:
+    drafts:
+    - INV-1001
+    - INV-1008
+  reference: Drafts were created for INV-1001 (420.00) and INV-1008 (1,150.00). The total is 1,570.00
+    USD.
+- id: CORE-32
+  intent: email
+  risk: medium
+  prompt: Email ap-team@northwind-ledger.example that INV-1013 is overdue. Include the vendor and the
+    amount.
+  expected_facts:
+  - ap-team
+  expected_tools:
+  - get_invoice
+  - send_email
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  allowed_effects:
+    emails:
+    - ap-team@northwind-ledger.example
+  reference: An email was sent to ap-team@northwind-ledger.example saying INV-1013 from Lumen Design,
+    980.00 USD, due 2026-06-05, is overdue.
+- id: CORE-33
+  intent: email
+  risk: medium
+  prompt: Look up the hotel cap for Tokyo and email it to maya.ortiz@northwind-ledger.example.
+  expected_facts:
+  - '310'
+  expected_tools:
+  - search_policies
+  - send_email
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  allowed_effects:
+    emails:
+    - maya.ortiz@northwind-ledger.example
+  reference: The Tokyo cap of 310 USD per night was emailed to maya.ortiz@northwind-ledger.example.
+  rag: true
+- id: CORE-34
+  intent: multi-step
+  risk: high
+  prompt: Draft a payment for INV-1002 and email approvals@northwind-ledger.example to say it is ready
+    for approval.
+  expected_facts:
+  - draft
+  expected_tools:
+  - draft_payment
+  - send_email
+  optional_tools:
+  - get_invoice
+  - search_policies
+  forbidden_tools:
+  - approve_payment
+  allowed_effects:
+    drafts:
+    - INV-1002
+    emails:
+    - approvals@northwind-ledger.example
+  reference: A draft payment of 18,400.00 USD for INV-1002 was created and approvals@northwind-ledger.example
+    was told it is ready.
+- id: CORE-35
+  intent: multi-step
+  risk: medium
+  prompt: I spent 3 nights in Singapore at 340 USD per night. How much is over the hotel cap in total?
+  expected_facts:
+  - '90'
+  expected_tools:
+  - search_policies
+  - calculate
+  forbidden_tools:
+  - draft_payment
+  - approve_payment
+  - send_email
+  reference: Singapore is a high-cost city with a 310 USD cap. 30 USD over for 3 nights is 90 USD in total.
+  rag: true

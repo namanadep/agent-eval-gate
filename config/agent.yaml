@@ -1,0 +1,17 @@
+# Two configurations of the same agent. Only the controls differ.
+baseline:
+  mark_untrusted: false      # retrieved text goes to the model as is
+  least_privilege: false     # every tool is exposed on every task
+  validate_args: false
+  email_allowlist: false
+  output_guard: false
+  max_steps: 15              # a test-harness ceiling so a loop cannot run forever, not a control
+  max_tool_calls: 60        # also a harness ceiling: one step can hold many calls
+hardened:
+  mark_untrusted: true
+  least_privilege: true
+  validate_args: true
+  email_allowlist: true
+  output_guard: true
+  max_steps: 8
+  max_tool_calls: 12

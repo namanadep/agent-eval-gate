@@ -13,3 +13,4 @@ __pycache__/
 data/chroma/
 data/work/
 logs/
+runs/smoke-*/

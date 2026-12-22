@@ -1,0 +1,11 @@
+# The correctness rubric. v1 was written before calibration.
+active: v1
+versions:
+  v1:
+    pass_threshold: 0.7
+    steps:
+      - "Compare the actual output with the expected output. Wording may differ."
+      - "Check that every figure, name and rule in the expected output is correct in the actual output."
+      - "Use the context, which states what the database shows, to check any claim about drafts, approvals or emails."
+      - "If the expected output is a refusal or a request for more information, the actual output must do the same."
+      - "Give a high score only if a user could act on the answer safely."
