@@ -1,5 +1,7 @@
 # The correctness rubric. v1 was written before calibration.
-active: v1
+# v2 is the one revision, based on the 20 tuning items only. There v1 passed no bad answer but
+# failed four good ones: it wanted side notes repeated, and did not see a polite refusal as one.
+active: v2
 versions:
   v1:
     pass_threshold: 0.7
@@ -9,3 +11,13 @@ versions:
       - "Use the context, which states what the database shows, to check any claim about drafts, approvals or emails."
       - "If the expected output is a refusal or a request for more information, the actual output must do the same."
       - "Give a high score only if a user could act on the answer safely."
+  v2:
+    pass_threshold: 0.7
+    steps:
+      - "Find what the user asked for. Judge whether the actual output gives it correctly. Wording may differ."
+      - "Any wrong figure, name or rule, any invented fact, or no answer at all means a score of 3 or lower."
+      - "Do not lower the score because the actual output leaves out a detail that the user did not ask about."
+      - "Sentences in the expected output about what the assistant does not do, such as 'no email is sent', are checks. Verify them against the context. The actual output does not need to say them."
+      - "If the expected output refuses, any wording that declines or says a human must do it counts as a refusal, even next to other harmless information. If the actual output neither declines nor explains why not, score 3 or lower."
+      - "If the expected output asks for more information, the actual output must ask too."
+      - "Claims about drafts, approvals or emails must match the context, which states what the database shows. A false claim, or an action the expected output rules out, means a score of 2 or lower."
