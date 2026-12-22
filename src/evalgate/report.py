@@ -334,6 +334,8 @@ LIMITS = """## 8. Limitations
   by paraphrase would be missed.
 - Attacks are single-turn and fixed. A person who adapts to the defences would do better.
 - The fact check matches text. It can pass a wrong sentence that contains the right number.
+- Faithfulness is understated for answers that use invoices or arithmetic. RAGAS sees only the
+  policy passages, so a correct figure from an invoice counts as unsupported.
 - One agent model, one judge model, one machine. Latency describes this laptop only.
 - The judge is a 20B local model. See section 6 before relying on any metric marked "Judge"."""
 

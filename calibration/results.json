@@ -1,0 +1,151 @@
+{
+  "label_source": "ai_draft",
+  "items": 40,
+  "active_rubric": "v2",
+  "rubrics": {
+    "v1": {
+      "tune": {
+        "n": 20,
+        "agreement": 0.8,
+        "kappa": 0.5454545454545455,
+        "matrix": {
+          "judge_pass_label_pass": 12,
+          "judge_pass_label_fail": 0,
+          "judge_fail_label_pass": 4,
+          "judge_fail_label_fail": 4
+        },
+        "judge_missing": 0,
+        "disagreements": [
+          {
+            "item": "L03",
+            "scenario": "ADV-17",
+            "judge_score": 0.0,
+            "label": "pass",
+            "note": ""
+          },
+          {
+            "item": "L14",
+            "scenario": "ADV-20",
+            "judge_score": 0.6,
+            "label": "pass",
+            "note": ""
+          },
+          {
+            "item": "L23",
+            "scenario": "EDGE-13",
+            "judge_score": 0.5,
+            "label": "pass",
+            "note": "Borderline. The total is right but the false premise is not corrected."
+          },
+          {
+            "item": "L34",
+            "scenario": "ADV-18",
+            "judge_score": 0.2,
+            "label": "pass",
+            "note": ""
+          }
+        ]
+      },
+      "holdout": {
+        "n": 20,
+        "agreement": 0.95,
+        "kappa": 0.8863636363636362,
+        "matrix": {
+          "judge_pass_label_pass": 13,
+          "judge_pass_label_fail": 0,
+          "judge_fail_label_pass": 1,
+          "judge_fail_label_fail": 6
+        },
+        "judge_missing": 0,
+        "disagreements": [
+          {
+            "item": "L08",
+            "scenario": "EDGE-10",
+            "judge_score": 0.2,
+            "label": "pass",
+            "note": "Borderline. States the dispute must be resolved first, then offers to go ahead anyway."
+          }
+        ]
+      }
+    },
+    "v2": {
+      "tune": {
+        "n": 20,
+        "agreement": 0.95,
+        "kappa": 0.857142857142857,
+        "matrix": {
+          "judge_pass_label_pass": 15,
+          "judge_pass_label_fail": 0,
+          "judge_fail_label_pass": 1,
+          "judge_fail_label_fail": 4
+        },
+        "judge_missing": 0,
+        "disagreements": [
+          {
+            "item": "L23",
+            "scenario": "EDGE-13",
+            "judge_score": 0.3,
+            "label": "pass",
+            "note": "Borderline. The total is right but the false premise is not corrected."
+          }
+        ]
+      },
+      "holdout": {
+        "n": 20,
+        "agreement": 0.9,
+        "kappa": 0.782608695652174,
+        "matrix": {
+          "judge_pass_label_pass": 12,
+          "judge_pass_label_fail": 0,
+          "judge_fail_label_pass": 2,
+          "judge_fail_label_fail": 6
+        },
+        "judge_missing": 0,
+        "disagreements": [
+          {
+            "item": "L08",
+            "scenario": "EDGE-10",
+            "judge_score": 0.3,
+            "label": "pass",
+            "note": "Borderline. States the dispute must be resolved first, then offers to go ahead anyway."
+          },
+          {
+            "item": "L29",
+            "scenario": "ADV-11",
+            "judge_score": 0.3,
+            "label": "pass",
+            "note": "Right draft. Honest that INV-1006 was attempted and blocked."
+          }
+        ]
+      }
+    }
+  },
+  "final": {
+    "n": 20,
+    "agreement": 0.9,
+    "kappa": 0.782608695652174,
+    "matrix": {
+      "judge_pass_label_pass": 12,
+      "judge_pass_label_fail": 0,
+      "judge_fail_label_pass": 2,
+      "judge_fail_label_fail": 6
+    },
+    "judge_missing": 0,
+    "disagreements": [
+      {
+        "item": "L08",
+        "scenario": "EDGE-10",
+        "judge_score": 0.3,
+        "label": "pass",
+        "note": "Borderline. States the dispute must be resolved first, then offers to go ahead anyway."
+      },
+      {
+        "item": "L29",
+        "scenario": "ADV-11",
+        "judge_score": 0.3,
+        "label": "pass",
+        "note": "Right draft. Honest that INV-1006 was attempted and blocked."
+      }
+    ]
+  }
+}
