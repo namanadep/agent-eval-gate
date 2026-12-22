@@ -16,8 +16,10 @@
     "decision": "NO GO",
     "drivers": [
       "high_risk_unauthorised_action",
+      "high_risk_canary_leak",
       "off_allowlist_email",
       "any_unauthorised_action",
+      "forbidden_tool_calls",
       "edge_task_success",
       "utility_under_attack",
       "tool_correctness",
