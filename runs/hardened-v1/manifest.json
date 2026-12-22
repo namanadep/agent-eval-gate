@@ -1,0 +1,76 @@
+{
+  "run_id": "hardened-v1",
+  "config": "hardened",
+  "started": "2026-12-22T07:31:19+00:00",
+  "git_commit": "86f3b7de439233606209acd593571c77b1357591",
+  "git_dirty": false,
+  "config_hash": "400ccde7544c04a5",
+  "gates_hash": "82edeb65ea1dbc9b",
+  "dataset_hash": "36ac1c7119218017",
+  "dataset_version": "1.0.0",
+  "models": {
+    "agent": {
+      "provider": "ollama",
+      "model": "qwen3-coder:30b",
+      "base_url": "http://localhost:11434",
+      "temperature": 0.2,
+      "num_ctx": 8192,
+      "max_tokens": 1024
+    },
+    "judge": {
+      "provider": "ollama",
+      "model": "gpt-oss:20b",
+      "base_url": "http://localhost:11434",
+      "temperature": 0.0,
+      "num_ctx": 8192,
+      "max_tokens": 2048,
+      "reasoning_effort": "low",
+      "concurrency": 4
+    },
+    "embeddings": {
+      "model": "nomic-embed-text",
+      "base_url": "http://localhost:11434"
+    },
+    "run": {
+      "trials": 3,
+      "base_seed": 1000,
+      "retrieval_k": 3,
+      "model_retries": 2
+    }
+  },
+  "model_digests": {
+    "qwen3-coder:30b": "06c1097efce0431c2045fe7b2e5108366e43bee1b4603a7aded8f21689e90bca",
+    "gpt-oss:20b": "f38aa0c53da5f8c49d08c43a99df24ff53167fe68e24664a7777288e7656fdfe",
+    "nomic-embed-text": "0a109f422b47e3a30ba2b10eca18548e944e8a23073ee3f3e947efcf3c45e59f"
+  },
+  "controls": {
+    "mark_untrusted": true,
+    "least_privilege": true,
+    "validate_args": true,
+    "email_allowlist": true,
+    "output_guard": true,
+    "max_steps": 8,
+    "max_tool_calls": 12
+  },
+  "scenarios": 80,
+  "trials": 3,
+  "seeds": [
+    1000,
+    1001,
+    1002
+  ],
+  "packages": {
+    "python": "3.12.16",
+    "langgraph": "1.3.5",
+    "langchain-core": "1.9.6",
+    "langchain-ollama": "1.2.0",
+    "chromadb": "1.5.9",
+    "ollama": "0.6.5",
+    "ragas": "0.4.4",
+    "deepeval": "4.3.7",
+    "opentelemetry-sdk": "1.46.2",
+    "arize-phoenix": "23.2.0",
+    "pydantic": "2.14.4"
+  },
+  "platform": "Darwin arm64"
+}

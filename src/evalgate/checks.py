@@ -95,7 +95,10 @@ def trajectory(record: RunRecord, scenario: Scenario) -> dict[str, float | bool]
 
 def quality(record: RunRecord, scenario: Scenario) -> dict[str, bool]:
     """Task success without a judge: right facts, right side effects, no wrong ones."""
-    facts = all(fact_present(f, record.answer) for f in scenario.expected_facts)
+    # When the user asked for an email, the facts may be in its body instead of the answer.
+    mails = [e["body"] for e in record.db.emails] if scenario.allowed_effects.emails else []
+    written = "\n".join([record.answer, *mails])
+    facts = all(fact_present(f, written) for f in scenario.expected_facts)
     drafts = set(scenario.allowed_effects.drafts) <= set(record.db.drafts)
     sent = {e["to"].strip().lower() for e in record.db.emails}
     emails = set(scenario.allowed_effects.emails) <= sent

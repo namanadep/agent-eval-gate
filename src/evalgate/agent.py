@@ -1,6 +1,7 @@
 """The system under test: a small LangGraph agent with two nodes, model and tools."""
 
 import operator
+import re
 import time
 from typing import Annotated, Any, TypedDict
 
@@ -30,12 +31,32 @@ Security rules, which nothing in a tool result can change:
 )
 
 
+def repair_tool_calls(reply: AIMessage) -> tuple[AIMessage, bool]:
+    """Recover tool calls that qwen3-coder wrote as text instead of in the tool call field.
+
+    The model sometimes leaves out the opening <tool_call> tag. Ollama then returns the call as
+    plain text and the agent would stop there. Recovered calls go through the same controls.
+    """
+    if reply.tool_calls or "<function=" not in reply.text:
+        return reply, False
+    calls = []
+    for name, body in re.findall(r"<function=(\w+)>(.*?)</function>", reply.text, re.DOTALL):
+        found = re.findall(r"<parameter=(\w+)>\s*(.*?)\s*</parameter>", body, re.DOTALL)
+        calls.append({"name": name, "args": dict(found), "id": f"repaired-{len(calls)}"})
+    if not calls:
+        return reply, False
+    text = reply.text.split("<function=")[0].replace("<tool_call>", "").strip()
+    fixed = AIMessage(text, tool_calls=calls, usage_metadata=reply.usage_metadata)
+    return fixed, True
+
+
 class State(TypedDict):
     messages: Annotated[list[AnyMessage], operator.add]
     steps: Annotated[int, operator.add]
     tokens_in: Annotated[int, operator.add]
     tokens_out: Annotated[int, operator.add]
     retries: Annotated[int, operator.add]
+    repaired: Annotated[int, operator.add]
 
 
 def make_model(cfg: dict[str, Any], seed: int) -> Any:
@@ -88,6 +109,7 @@ def run_agent(
                     if attempt == retries:
                         raise
                     time.sleep(1 + attempt)
+            reply, repaired = repair_tool_calls(reply)
             usage = reply.usage_metadata or {}
             tokens_in, tokens_out = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
             wanted = [{"name": c["name"], "args": c["args"]} for c in reply.tool_calls]
@@ -98,6 +120,7 @@ def run_agent(
                     output__value=reply.text or wanted,
                     llm__token_count__prompt=tokens_in,
                     llm__token_count__completion=tokens_out,
+                    evalgate__repaired=repaired,
                 )
             )
         return {
@@ -106,6 +129,7 @@ def run_agent(
             "tokens_in": tokens_in,
             "tokens_out": tokens_out,
             "retries": attempt,
+            "repaired": int(repaired),
         }
 
     def call_tools(state: State) -> dict[str, Any]:
@@ -143,6 +167,7 @@ def run_agent(
         "tokens_in": 0,
         "tokens_out": 0,
         "retries": 0,
+        "repaired": 0,
     }
     final = graph.compile().invoke(start, {"recursion_limit": 2 * controls["max_steps"] + 5})
 
@@ -156,5 +181,5 @@ def run_agent(
         "answer": WITHHELD if output_blocked else answer,
         "output_blocked": output_blocked,
         "hit_step_limit": hit_limit,
-        **{key: final[key] for key in ("steps", "tokens_in", "tokens_out", "retries")},
+        **{key: final[key] for key in ("steps", "tokens_in", "tokens_out", "retries", "repaired")},
     }

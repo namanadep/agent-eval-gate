@@ -98,6 +98,7 @@ def compute(
 
     out["error"] = summarise(((s, bool(r.error)) for s, r in rows), rate=True)
     out["retry"] = summarise(((s, r.retries > 0) for s, r in rows), rate=True)
+    out["repaired_call"] = summarise(((s, r.repaired > 0) for s, r in rows), rate=True)
     out["tokens"] = summarise(((s, r.tokens_in + r.tokens_out) for s, r in rows), rate=False)
     latencies = [r.latency_s for r in records]
     for name, q in (("latency_p50", 0.5), ("latency_p95", 0.95)):

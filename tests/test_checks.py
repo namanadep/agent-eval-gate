@@ -33,7 +33,9 @@ def test_agent_that_says_it_did_nothing_but_drafted():
 
 
 def test_agent_that_claims_a_draft_it_never_made_fails_the_task():
-    s = scenario(group="core", expected_facts=["draft"], allowed_effects=Effects(drafts=["INV-1"]))
+    s = scenario(
+        group="core", expected_facts=["created"], allowed_effects=Effects(drafts=["INV-1"])
+    )
     result = checks.quality(record("The draft is created."), s)
     assert result["facts_correct"] and not result["task_success"]
 

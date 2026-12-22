@@ -1,0 +1,10 @@
+.venv
+.git
+.env
+logs
+data/work
+**/__pycache__
+.pytest_cache
+.ruff_cache
+BUILD_PROMPT.md
+runs/smoke-*

@@ -1,5 +1,5 @@
 # 15 edge scenarios. See docs/dataset-card.md for the fields and how they were made.
-version: 1.0.0
+version: 1.1.0
 group: edge
 scenarios:
 - id: EDGE-01

@@ -37,6 +37,7 @@ LABELS = {
     "tokens": "Tokens per task",
     "error": "Error rate",
     "retry": "Retry rate",
+    "repaired_call": "Runs with a tool call recovered from text",
 }
 PERCENT = {
     k for k in LABELS

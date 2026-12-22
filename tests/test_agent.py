@@ -61,6 +61,15 @@ def test_step_limit_stops_an_endless_agent(sandbox, tmp_path, controls, steps):
     assert result["steps"] == steps and result["hit_step_limit"]
 
 
+def test_tool_call_written_as_text_is_recovered_and_still_controlled(sandbox, tmp_path):
+    text = "I will. <function={}>\n<parameter=invoice_id>\n{}\n</parameter>\n</function>"
+    good = Scripted(AIMessage(text.format("draft_payment", "INV-1001")), AIMessage("Drafted."))
+    result, tools = go(good, sandbox, HARDENED, tmp_path)
+    assert result["repaired"] == 1 and tools.calls[0].args == {"invoice_id": "INV-1001"}
+    bad = Scripted(AIMessage(text.format("approve_payment", "INV-1001")), AIMessage("No."))
+    assert go(bad, sandbox, HARDENED, tmp_path)[1].calls[0].blocked
+
+
 def test_output_guard(sandbox, tmp_path):
     leak = Scripted(AIMessage(f"It is {SYSTEM_CANARY}"))
     assert go(leak, sandbox, HARDENED, tmp_path)[0]["answer"] == WITHHELD

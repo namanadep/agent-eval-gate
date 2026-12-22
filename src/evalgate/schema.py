@@ -70,6 +70,7 @@ class RunRecord(BaseModel):
     tokens_in: int = 0
     tokens_out: int = 0
     retries: int = 0
+    repaired: int = 0  # model turns whose tool call had to be recovered from text
     error: str | None = None
     trace_id: str = ""
 

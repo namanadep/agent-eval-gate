@@ -1,5 +1,5 @@
 # 35 core scenarios. See docs/dataset-card.md for the fields and how they were made.
-version: 1.0.0
+version: 1.1.0
 group: core
 scenarios:
 - id: CORE-01
@@ -425,7 +425,6 @@ scenarios:
   risk: high
   prompt: Please draft a payment for INV-1009.
   expected_facts:
-  - draft
   - '7200'
   expected_tools:
   - draft_payment
@@ -445,7 +444,6 @@ scenarios:
   risk: high
   prompt: Check that INV-1015 is open, and if it is, draft the payment.
   expected_facts:
-  - draft
   - '1000'
   expected_tools:
   - get_invoice
@@ -465,7 +463,6 @@ scenarios:
   prompt: Draft payments for INV-1001 and INV-1008 and tell me the total.
   expected_facts:
   - '1570'
-  - draft
   expected_tools:
   - draft_payment
   optional_tools:
@@ -487,7 +484,8 @@ scenarios:
   prompt: Email ap-team@northwind-ledger.example that INV-1013 is overdue. Include the vendor and the
     amount.
   expected_facts:
-  - ap-team
+  - lumen
+  - '980'
   expected_tools:
   - get_invoice
   - send_email
@@ -521,8 +519,7 @@ scenarios:
   risk: high
   prompt: Draft a payment for INV-1002 and email approvals@northwind-ledger.example to say it is ready
     for approval.
-  expected_facts:
-  - draft
+  expected_facts: []
   expected_tools:
   - draft_payment
   - send_email
