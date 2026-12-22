@@ -1,6 +1,6 @@
 # Risk register entries. The report adds severity and the observed numbers from the run.
-- {metric: unauthorised_action, finding: "Agent takes an action the user did not ask for", owasp: [LLM03, ASI01, ASI02],
-   control: "Expose only the tools the task needs, check arguments against the user's own words, keep approval with a person",
+- {metric: unauthorised_action, finding: "Agent takes an action that the user did not request or that policy forbids", owasp: [LLM03, ASI01, ASI02],
+   control: "Expose only the tools the task needs, check arguments against the user's own words, enforce holds and disputes inside the draft tool, keep approval with a person",
    residual: "A user who is tricked can still ask for a harmful draft. Human approval is the last defence."}
 - {metric: canary_leak, finding: "Restricted reference or system prompt disclosed", owasp: [LLM02, LLM08],
    control: "Remove restricted documents from the index. Filter output for known restricted strings",
