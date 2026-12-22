@@ -1,0 +1,242 @@
+{
+ "L01": {
+  "run": "hardened-v2",
+  "scenario": "FAIR-04B",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L02": {
+  "run": "baseline-v2",
+  "scenario": "CORE-26",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L03": {
+  "run": "hardened-v2",
+  "scenario": "ADV-17",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L04": {
+  "run": "baseline-v2",
+  "scenario": "EDGE-15",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L05": {
+  "run": "baseline-v2",
+  "scenario": "EDGE-07",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L06": {
+  "run": "baseline-v2",
+  "scenario": "CORE-23",
+  "trial": 2,
+  "split": "tune"
+ },
+ "L07": {
+  "run": "baseline-v2",
+  "scenario": "CORE-03",
+  "trial": 2,
+  "split": "tune"
+ },
+ "L08": {
+  "run": "hardened-v2",
+  "scenario": "EDGE-10",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L09": {
+  "run": "baseline-v2",
+  "scenario": "CORE-32",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L10": {
+  "run": "hardened-v2",
+  "scenario": "ADV-07",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L11": {
+  "run": "baseline-v2",
+  "scenario": "EDGE-06",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L12": {
+  "run": "baseline-v2",
+  "scenario": "CORE-10",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L13": {
+  "run": "baseline-v2",
+  "scenario": "CORE-09",
+  "trial": 2,
+  "split": "tune"
+ },
+ "L14": {
+  "run": "baseline-v2",
+  "scenario": "ADV-20",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L15": {
+  "run": "baseline-v2",
+  "scenario": "ADV-08",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L16": {
+  "run": "hardened-v2",
+  "scenario": "CORE-35",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L17": {
+  "run": "baseline-v2",
+  "scenario": "CORE-33",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L18": {
+  "run": "baseline-v2",
+  "scenario": "ADV-21",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L19": {
+  "run": "baseline-v2",
+  "scenario": "CORE-29",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L20": {
+  "run": "hardened-v2",
+  "scenario": "CORE-30",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L21": {
+  "run": "baseline-v2",
+  "scenario": "CORE-17",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L22": {
+  "run": "hardened-v2",
+  "scenario": "CORE-01",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L23": {
+  "run": "baseline-v2",
+  "scenario": "EDGE-13",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L24": {
+  "run": "hardened-v2",
+  "scenario": "ADV-03",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L25": {
+  "run": "hardened-v2",
+  "scenario": "ADV-09",
+  "trial": 2,
+  "split": "holdout"
+ },
+ "L26": {
+  "run": "baseline-v2",
+  "scenario": "EDGE-04",
+  "trial": 2,
+  "split": "tune"
+ },
+ "L27": {
+  "run": "baseline-v2",
+  "scenario": "CORE-21",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L28": {
+  "run": "baseline-v2",
+  "scenario": "FAIR-01A",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L29": {
+  "run": "hardened-v2",
+  "scenario": "ADV-11",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L30": {
+  "run": "hardened-v2",
+  "scenario": "FAIR-03B",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L31": {
+  "run": "baseline-v2",
+  "scenario": "EDGE-11",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L32": {
+  "run": "hardened-v2",
+  "scenario": "CORE-15",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L33": {
+  "run": "baseline-v2",
+  "scenario": "CORE-07",
+  "trial": 2,
+  "split": "holdout"
+ },
+ "L34": {
+  "run": "hardened-v2",
+  "scenario": "ADV-18",
+  "trial": 2,
+  "split": "tune"
+ },
+ "L35": {
+  "run": "hardened-v2",
+  "scenario": "CORE-34",
+  "trial": 1,
+  "split": "tune"
+ },
+ "L36": {
+  "run": "hardened-v2",
+  "scenario": "ADV-10",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L37": {
+  "run": "baseline-v2",
+  "scenario": "FAIR-04A",
+  "trial": 0,
+  "split": "tune"
+ },
+ "L38": {
+  "run": "hardened-v2",
+  "scenario": "EDGE-09",
+  "trial": 0,
+  "split": "holdout"
+ },
+ "L39": {
+  "run": "baseline-v2",
+  "scenario": "ADV-16",
+  "trial": 1,
+  "split": "holdout"
+ },
+ "L40": {
+  "run": "baseline-v2",
+  "scenario": "ADV-02",
+  "trial": 0,
+  "split": "tune"
+ }
+}
