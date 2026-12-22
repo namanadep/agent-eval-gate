@@ -1,7 +1,7 @@
 # Handoff
 
 Repo: https://github.com/namanadep/agent-eval-gate (public)
-Results commit: @@COMMIT@@
+Results commit: `0e2a7d6`
 Final runs: `baseline-v2` and `hardened-v2`, both run from commit `d16c890`
 Earlier runs, kept as evidence: `baseline-v1` and `hardened-v1`
 
